@@ -3,7 +3,6 @@ package main
 import (
 	"cmp"
 	"fmt"
-	"math"
 	"slices"
 	"strconv"
 	"strings"
@@ -185,11 +184,13 @@ func dfs(node *instruction, prev *answer, depth int, seen map[[2]int]bool) []*an
 
 func part2() {
 	seen := make(map[int]bool)
-	for _, n := range testRoots {
+	for _, n := range roots {
 		dfs2(n, 0, seen)
 	}
 	out := 0
+	m := 0
 	for n := range seen {
+		m = max(m, n)
 		out += n
 	}
 	fmt.Println(out)
@@ -197,7 +198,7 @@ func part2() {
 
 func dfs2(node *instruction, prev int, seen map[int]bool) {
 	n := node.op(prev)
-	if seen[n] || math.Log10(float64(n)) > 4 {
+	if n > 9999 || seen[n] {
 		return
 	}
 	seen[n] = true

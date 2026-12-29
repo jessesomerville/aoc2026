@@ -1,50 +1,24 @@
-## --- Day 5: Rhythmic Factory ---
+\--- Day 5: Rhythmic Factory ---
+----------
 
-You leave the mountains of shipping containers and turn the corner to arrive at some kind of large
-manufacturing facility. Although the facility produces a vast assortment of useful components, what
-you're here for today is multiple large tanks of *magic smoke*.
+You leave the mountains of shipping containers and turn the corner to arrive at some kind of large manufacturing facility. Although the facility produces a vast assortment of useful components, what you're here for today is multiple large tanks of *magic smoke*.
 
-The Elves don't need any help loading the [magic smoke](https://en.wikipedia.org/wiki/Magic_smoke)
-onto the train, so you spend a few minutes exploring the interesting machines in the facility. In
-one room, a group of Elves is struggling to operate what appears to be a normal
-[microwave](https://en.wikipedia.org/wiki/Microwave_oven).
+The Elves don't need any help loading the [magic smoke](https://en.wikipedia.org/wiki/Magic_smoke) onto the train, so you spend a few minutes exploring the interesting machines in the facility. In one room, a group of Elves is struggling to operate what appears to be a normal [microwave](https://en.wikipedia.org/wiki/Microwave_oven).
 
-As you approach, you discover that the Elves are just trying to figure out how to input the
-appropriate cook time for their lunch. Once you're close enough to read the button labels, you
-immediately realize the problem: this isn't actually a normal microwave at all. It's a *fancy
-microwave*.
+As you approach, you discover that the Elves are just trying to figure out how to input the appropriate cook time for their lunch. Once you're close enough to read the button labels, you immediately realize the problem: this isn't actually a normal microwave at all. It's a *fancy microwave*.
 
-Fancy microwaves are similar to normal microwaves. They have a screen which can display digits, and
-they have buttons that let you input the cook time. However, one important difference is that fancy
-microwaves have *unusual buttons* (for optimized product experience ergonomics, apparently).
+Fancy microwaves are similar to normal microwaves. They have a screen which can display digits, and they have buttons that let you input the cook time. However, one important difference is that fancy microwaves have *unusual buttons* (for optimized product experience ergonomics, apparently).
 
-The screen initially displays the value `0`. The available buttons (your puzzle input) might be any
-of the following, where `A` and `B` are placeholders for numbers:
+The screen initially displays the value `0`. The available buttons (your puzzle input) might be any of the following, where `A` and `B` are placeholders for numbers:
 
-- `*[A]*`: When pressed, appends `A` to the displayed value. (If the displayed value was `0`, it is
-  replaced with `A` instead.) So, if the screen currently shows `0`, pushing `[3]` once would change
-  the value to `3`, and pushing it a second time would change the value to `33`.
-- `*[*A]*`: When pressed, multiplies the displayed value by `A`. If the screen currently shows `0`,
-  pushing `[*11]` once would leave the value as `0`; if the screen currently shows `123`, pushing
-  `[*11]` would change the value to `1353`.
-- `*[/A]*`: When pressed, divides the displayed value by `A`, rounded down. If the screen currently
-  shows `118`, pushing `[/7]` would change the value to `16`; pushing `[/7]` again would change the
-  value to `2`.
-- `*[A->B]*`: When pressed, replaces all instances of `A` in the displayed value with `B`. If the
-  screen currently shows `101`, pushing `[1->8]` would change the value to `808`. If the screen
-  currently shows `0`, pushing `[0->8]` would change the value to `8`.
-- `*[oct]*`: When pressed, replaces the displayed value with the digits of its
-  [octal](https://en.wikipedia.org/wiki/Octal) representation. If the screen currently shows `123`,
-  pushing `[oct]` would change the value to `173`; pushing `[oct]` a second time would change the
-  value to `255`.
-- `*[bksp]*`: When pressed, removes the rightmost digit of the displayed value. (If the displayed
-  value only had one digit, the value becomes `0` instead.) If the screen currently shows `26`,
-  pushing `[bksp]` would change the value to `2`; pushing `[bksp]` a second time would change the
-  value to `0`, and pushing `[bksp]` again would leave the value as `0`.
+* `*[A]*`: When pressed, appends `A` to the displayed value. (If the displayed value was `0`, it is replaced with `A` instead.) So, if the screen currently shows `0`, pushing `[3]` once would change the value to `3`, and pushing it a second time would change the value to `33`.
+* `*[*A]*`: When pressed, multiplies the displayed value by `A`. If the screen currently shows `0`, pushing `[*11]` once would leave the value as `0`; if the screen currently shows `123`, pushing `[*11]` would change the value to `1353`.
+* `*[/A]*`: When pressed, divides the displayed value by `A`, rounded down. If the screen currently shows `118`, pushing `[/7]` would change the value to `16`; pushing `[/7]` again would change the value to `2`.
+* `*[A->B]*`: When pressed, replaces all instances of `A` in the displayed value with `B`. If the screen currently shows `101`, pushing `[1->8]` would change the value to `808`. If the screen currently shows `0`, pushing `[0->8]` would change the value to `8`.
+* `*[oct]*`: When pressed, replaces the displayed value with the digits of its [octal](https://en.wikipedia.org/wiki/Octal) representation. If the screen currently shows `123`, pushing `[oct]` would change the value to `173`; pushing `[oct]` a second time would change the value to `255`.
+* `*[bksp]*`: When pressed, removes the rightmost digit of the displayed value. (If the displayed value only had one digit, the value becomes `0` instead.) If the screen currently shows `26`, pushing `[bksp]` would change the value to `2`; pushing `[bksp]` a second time would change the value to `0`, and pushing `[bksp]` again would leave the value as `0`.
 
-Rather than call you every time they want to cook something in the microwave, the Elves would like
-to know *every number that they can reach with at most three button presses* (starting from the
-screen displaying `0`).
+Rather than call you every time they want to cook something in the microwave, the Elves would like to know *every number that they can reach with at most three button presses* (starting from the screen displaying `0`).
 
 For example, suppose the fancy microwave had these buttons:
 
@@ -53,8 +27,7 @@ For example, suppose the fancy microwave had these buttons:
 
 ```
 
-Starting from `0`, you could obtain the following numbers with *at most three button presses* (where
-each number is followed by an example method to obtain it):
+Starting from `0`, you could obtain the following numbers with *at most three button presses* (where each number is followed by an example method to obtain it):
 
 ```
 0: (no buttons pushed)
@@ -84,14 +57,27 @@ each number is followed by an example method to obtain it):
 
 The sum of all of these numbers (counting each distinct number only once) is `*4268*`.
 
-Considering just the buttons on the Elves' fancy microwave, *what is the sum of every number
-reachable in at most three button presses?*
+Considering just the buttons on the Elves' fancy microwave, *what is the sum of every number reachable in at most three button presses?*
 
-To begin, [get your puzzle input](5/input).
+Your puzzle answer was `21013`.
+
+The first half of this puzzle is complete! It provides one gold star: \*
+
+\--- Part Two ---
+----------
+
+Sometimes, when their code is [compiling](https://xkcd.com/303/), the Elves have time for *more* than three button presses. They'd like to know *every* number they can make using the buttons on the fancy microwave.
+
+Of course, even fancy microwaves have limits, regardless of what the fancy salespeople want you to believe. In this case, the fancy microwave's screen can only display *at most four digits*. As a safety feature, if a button would cause the value displayed by the screen to exceed four digits, that button instead *does nothing*.
+
+So, if the displayed value were `4096`, pushing `[*2]` would change the value to `8192`. However, pushing `[*2]` while the screen shows `8192` would have no effect, leaving the displayed value as `8192`.
+
+Consider the above example again. Starting from `0`, you could obtain many different numbers with *any number of button presses*. The sum of every distinct number you could obtain is `*35332647*`.
+
+*What is the sum of every number reachable in any number of button presses?*
 
 Answer:
 
-You can also \[Shareon
-[Bluesky](https://bsky.app/intent/compose?text=%22Rhythmic+Factory%22+%2D+Day+5+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F5)
-[Twitter](https://twitter.com/intent/tweet?text=%22Rhythmic+Factory%22+%2D+Day+5+%2D+Advent+of+Code+2026&url=https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F5&related=ericwastl&hashtags=AdventOfCode)
-\[Mastodon\](javascript:void(0);)\] this puzzle.
+Although it hasn't changed, you can still [get your puzzle input](5/input).
+
+You can also [Shareon [Bluesky](https://bsky.app/intent/compose?text=I%27ve+completed+Part+One+of+%22Rhythmic+Factory%22+%2D+Day+5+%2D+Advent+of+Code+2026+%23AdventOfCode+https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F5) [Twitter](https://twitter.com/intent/tweet?text=I%27ve+completed+Part+One+of+%22Rhythmic+Factory%22+%2D+Day+5+%2D+Advent+of+Code+2026&url=https%3A%2F%2Fadventofcode%2Ecom%2F2026%2Fday%2F5&related=ericwastl&hashtags=AdventOfCode) [Mastodon](javascript:void(0);)] this puzzle.
